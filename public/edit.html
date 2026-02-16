@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Edit/Delete Profile</title></head>
+<body>
+<h2>Edit Profile</h2>
+<form id="editForm">
+Mobile: <input type="text" id="mobile"><br>
+Passkey: <input type="text" id="passkey"><br>
+New Bio: <input type="text" id="bio"><br>
+<button type="submit">Update</button>
+</form>
+
+<h2>Delete Profile</h2>
+<form id="deleteForm">
+Mobile: <input type="text" id="delMobile"><br>
+Passkey: <input type="text" id="delPasskey"><br>
+<button type="submit">Delete</button>
+</form>
+
+<script>
+document.getElementById("editForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  await fetch("/api/freelancers/edit", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      mobile: mobile.value,
+      passkey: passkey.value,
+      updateData: { bio: bio.value }
+    })
+  });
+  alert("Updated");
+});
+
+document.getElementById("deleteForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  await fetch("/api/freelancers/delete", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      mobile: delMobile.value,
+      passkey: delPasskey.value
+    })
+  });
+  alert("Deleted");
+});
+</script>
+</body>
+</html>
